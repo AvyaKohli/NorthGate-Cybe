@@ -4,6 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Northgate Cyber — AI-Powered Cyber Security & GRC for Small Business</title>
+<meta name="description" content="Cyber health checks, governance, risk & compliance, and phishing training for Australian small businesses. Book a free 30-minute consult to see where you're exposed.">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://northgatecyber.com.au/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Northgate Cyber">
+<meta property="og:title" content="Northgate Cyber — See your vulnerabilities before attackers do">
+<meta property="og:description" content="Cyber security, GRC and phishing training for Australian small businesses. Free 30-minute consult.">
+<meta property="og:url" content="https://northgatecyber.com.au/">
+<meta property="og:image" content="https://northgatecyber.com.au/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Northgate Cyber","url":"https://northgatecyber.com.au/","email":"hello@northgatecyber.com.au","areaServed":"AU","address":{"@type":"PostalAddress","addressLocality":"Melbourne","addressRegion":"VIC","addressCountry":"AU"},"description":"Cyber health checks, governance, risk & compliance, and phishing simulation & training for small businesses."}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -194,9 +208,21 @@ footer a:hover{color:var(--cyan)}
 .modal-box{max-width:660px;width:100%;max-height:80vh;overflow:auto;padding:34px;background:#0b1222}
 .modal-box h3{margin-bottom:14px}
 .modal-box p{color:var(--muted);margin-bottom:12px;font-size:15px}
+.linkbtn{background:none;border:0;color:inherit;font:inherit;cursor:pointer;margin-left:20px;padding:0}
+.linkbtn:hover{color:var(--cyan)}
+.consent{display:flex;gap:10px;align-items:flex-start;text-transform:none;letter-spacing:0;font:400 14px Inter;color:var(--muted)}
+.consent input{width:18px;height:18px;margin-top:2px;accent-color:var(--cyan);flex:none;padding:0}
+.consent .linkbtn{margin:0;color:var(--cyan);text-decoration:underline}
+.score-note{display:none;padding:12px 14px;border:1px solid rgba(45,255,179,.3);background:rgba(45,255,179,.06);border-radius:10px;font:500 13px "JetBrains Mono";color:var(--green)}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
+.skip{position:absolute;left:-9999px;top:8px;z-index:100;background:var(--cyan);color:#05070d;padding:10px 16px;border-radius:8px;font-weight:600}
+.skip:focus{left:8px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <header>
   <div class="wrap bar">
@@ -206,12 +232,12 @@ footer a:hover{color:var(--cyan)}
     </a>
     <div class="bar-right">
       <a class="btn btn-primary" href="#contact">Book free consult</a>
-      <button class="burger" id="burger" aria-label="Open menu"><span></span><span></span><span></span></button>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="overlay"><span></span><span></span><span></span></button>
     </div>
   </div>
 </header>
 
-<nav class="overlay" id="overlay">
+<nav class="overlay" id="overlay" aria-label="Main menu">
   <div class="wrap">
     <ul class="menu-list" id="menuList">
       <li><a href="#home"><i>01</i>Home</a></li>
@@ -233,7 +259,7 @@ footer a:hover{color:var(--cyan)}
   </div>
 </nav>
 
-<main>
+<main id="main" tabindex="-1">
 
 <!-- ============ HOME ============ -->
 <div class="page" id="p-home">
@@ -418,15 +444,20 @@ footer a:hover{color:var(--cyan)}
       <form id="leadForm" name="consult" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field">
         <input type="hidden" name="form-name" value="consult">
         <p hidden><label>Leave this empty<input name="bot-field"></label></p>
+        <input type="hidden" name="cyber_score" id="scoreField" value="">
+        <input type="hidden" name="source" id="sourceField" value="contact-page">
+        <div class="score-note" id="scoreNote"></div>
         <div class="row2"><label>Name<input required name="name" autocomplete="name"></label><label>Work email<input required type="email" name="email" autocomplete="email"></label></div>
-        <div class="row2"><label>Business name<input required name="company"></label>
+        <div class="row2"><label>Phone (optional)<input type="tel" name="phone" autocomplete="tel" placeholder="04xx xxx xxx"></label><label>Business name<input required name="company" autocomplete="organization"></label></div>
+        <div class="row2"><label>Website (optional)<input name="website" inputmode="url" autocomplete="url" placeholder="yourbusiness.com.au"></label>
           <label>Staff<select name="size"><option>1–9</option><option selected>10–24</option><option>25–49</option><option>50–100</option><option>100+</option></select></label></div>
         <div class="row2">
           <label>Interested in<select name="interest" id="interestSel"><option>Cyber Health Check</option><option>Governance, Risk & Compliance</option><option>Phishing & Training</option><option>Safe AI adoption</option><option>Not sure yet</option></select></label>
           <label>Preferred time<select name="time"><option>Morning (9–12)</option><option>Afternoon (12–5)</option><option>Flexible</option></select></label>
         </div>
-        <label>Anything we should know?<textarea name="msg" rows="4" placeholder="e.g. insurance renewal coming up, a customer sent a security questionnaire…"></textarea></label>
-        <button class="btn btn-primary" type="submit" style="justify-self:start">Book my free consultation →</button>
+        <label>Anything we should know?<textarea name="msg" id="msgField" rows="4" placeholder="e.g. insurance renewal coming up, a customer sent a security questionnaire…"></textarea></label>
+        <label class="consent"><input type="checkbox" name="consent" value="yes" required><span>I agree to Northgate Cyber contacting me about this enquiry and handling my details under its <button type="button" class="linkbtn" data-modal="privacy">Privacy Policy</button>.</span></label>
+        <button class="btn btn-primary" type="submit" id="submitBtn" style="justify-self:start">Book my free consultation →</button>
       </form>
     </div>
   </div></section>
@@ -434,24 +465,42 @@ footer a:hover{color:var(--cyan)}
 
 </main>
 
-<footer><div class="wrap foot"><div class="mono">© 2026 Northgate Cyber · ABN 00 000 000 000</div><div><a data-modal="privacy">Privacy</a><a data-modal="terms">Terms</a><a href="#contact">Contact</a></div></div></footer>
-<div class="modal" id="modal"><div class="panel modal-box" id="modalBox"></div></div>
+<footer><div class="wrap foot"><div class="mono">© <span id="yr">2026</span> Northgate Cyber<span id="abnText"></span></div><div><button type="button" class="linkbtn" data-modal="privacy">Privacy</button><button type="button" class="linkbtn" data-modal="terms">Terms</button><a href="#contact">Contact</a></div></div></footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="panel modal-box" id="modalBox" tabindex="-1"></div></div>
 
 <script>
+// ================= SITE SETTINGS — edit these before launch =================
+const CONFIG = {
+  // Your ABN once registered, e.g. "12 345 678 901". Left blank, no ABN is shown.
+  ABN: "",
+  // Google Calendar appointment page or Cal.com link. Left blank, the "Pick a time" box stays hidden.
+  BOOKING_URL: ""
+};
+// ============================================================================
+
 // ---------- router ----------
 const pages=['home','services','grc','phishing','ai','how-it-works','cyber-score','faq','contact'];
-const root=document.documentElement;
+const TITLES={home:'Northgate Cyber — AI-Powered Cyber Security & GRC for Small Business',services:'Services',grc:'Governance, Risk & Compliance',phishing:'Phishing Simulation & Training',ai:'The AI Advantage','how-it-works':'How It Works','cyber-score':'Free Cyber Score Check',faq:'FAQ',contact:'Book a Free Consultation'};
+const burger=document.getElementById('burger');
+function setMenu(open){
+  document.body.classList.toggle('menu-open',open);
+  burger.setAttribute('aria-expanded',open);
+  burger.setAttribute('aria-label',open?'Close menu':'Open menu');
+  if(open) document.querySelector('#menuList a').focus();
+}
 function show(){
   let h=(location.hash||'').replace('#','');
   if(!pages.includes(h)) h='home';
   document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='p-'+h));
-  document.querySelectorAll('#menuList a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+h));
-  document.body.classList.remove('menu-open');
+  document.querySelectorAll('#menuList a').forEach(a=>{const on=a.getAttribute('href')==='#'+h;a.classList.toggle('active',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');});
+  document.title=h==='home'?TITLES.home:TITLES[h]+' — Northgate Cyber';
+  setMenu(false);
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',show); show();
-document.getElementById('burger').onclick=()=>document.body.classList.toggle('menu-open');
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.body.classList.remove('menu-open');closeM();}});
+burger.onclick=()=>setMenu(!document.body.classList.contains('menu-open'));
+document.querySelector('.skip').onclick=e=>{e.preventDefault();document.getElementById('main').focus();};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){setMenu(false);closeM();}});
 document.querySelectorAll('#menuList a').forEach((a,i)=>a.style.transitionDelay=(i*0.04)+'s');
 
 // ---------- quiz ----------
@@ -485,23 +534,41 @@ function result(){
   <div class="ctas"><button class="btn btn-primary" id="qBook">Walk through this in a free consult →</button><button class="btn btn-ghost" id="qRetry">Retake</button></div>
   <p class="mono" style="font-size:12px;color:var(--muted);margin-top:18px">Indicative self-assessment only. Not a substitute for a professional review.</p>`;
   document.getElementById('qRetry').onclick=()=>{qi=0;score=0;gaps=[];render();};
-  document.getElementById('qBook').onclick=()=>{document.getElementById('interestSel').value='Cyber Health Check';location.hash='contact';};
+  document.getElementById('qBook').onclick=()=>{
+    // Hand the result to the consult form so it arrives with the enquiry.
+    const top=gaps.slice(0,3).map(g=>g[1]);
+    document.getElementById('scoreField').value=`${score}/100 (${band[0]})`+(top.length?' | Priorities: '+top.join(' ; '):'');
+    document.getElementById('sourceField').value='cyber-score-quiz';
+    const note=document.getElementById('scoreNote');
+    note.textContent=`✓ Your cyber score (${score}/100) will be sent with this request, so we can prepare for your consult.`;
+    note.style.display='block';
+    document.getElementById('interestSel').value='Cyber Health Check';
+    location.hash='contact';
+  };
 }
 render();
 
-// ---------- form ----------
-// Booking: paste your Google Calendar appointment page or Cal.com link here.
-const BOOKING_URL = "";
-if (BOOKING_URL) { document.getElementById('bookingLink').href = BOOKING_URL; document.getElementById('bookingBlock').style.display = 'block'; }
+// ---------- settings ----------
+if (CONFIG.BOOKING_URL) { document.getElementById('bookingLink').href = CONFIG.BOOKING_URL; document.getElementById('bookingBlock').style.display = 'block'; }
+if (CONFIG.ABN) document.getElementById('abnText').textContent = ' · ABN ' + CONFIG.ABN;
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+// Stop double submissions.
+document.getElementById('leadForm').addEventListener('submit',()=>{const b=document.getElementById('submitBtn');b.disabled=true;b.textContent='Sending…';});
+window.addEventListener('pageshow',()=>{const b=document.getElementById('submitBtn');b.disabled=false;b.textContent='Book my free consultation →';});
 
 // ---------- modals ----------
 const M={
  privacy:`<h3>Privacy Policy (draft)</h3><p>Northgate Cyber collects contact and business information you provide to respond to enquiries and deliver services, in line with the Australian Privacy Principles.</p><p><b>Overseas disclosure:</b> some service delivery is performed by our vetted technical team located in India. Where they access personal information, we take reasonable steps to ensure it is handled consistently with the Australian Privacy Principles, including contractual obligations, confidentiality agreements and least-privilege, logged access.</p><p><b>AI tools:</b> we use business-grade AI services to help analyse information and prepare reports. These are configured so client data isn't used to train public models.</p><p>Contact hello@northgatecyber.com.au to access or correct your information, or to make a complaint.</p><p class="mono" style="font-size:12px">Draft template. Get it reviewed before publishing.</p><button class="btn btn-primary" onclick="closeM()">Close</button>`,
  terms:`<h3>Terms (draft)</h3><p>Services are delivered as scoped in your approved proposal. Northgate Cyber may engage vetted subcontractors and remains responsible for their work. Assessments reflect your environment at a point in time and don't guarantee that incidents won't occur.</p><p class="mono" style="font-size:12px">Draft template. Get it reviewed before publishing.</p><button class="btn btn-primary" onclick="closeM()">Close</button>`
 };
-const modal=document.getElementById('modal');
-document.querySelectorAll('[data-modal]').forEach(a=>a.onclick=()=>{document.getElementById('modalBox').innerHTML=M[a.dataset.modal];modal.classList.add('open');});
-function closeM(){modal.classList.remove('open');}
+const modal=document.getElementById('modal');let lastFocus=null;
+document.querySelectorAll('[data-modal]').forEach(a=>a.onclick=()=>{
+  lastFocus=a;const b=document.getElementById('modalBox');
+  b.innerHTML=M[a.dataset.modal];const h=b.querySelector('h3');if(h)h.id='modalTitle';
+  modal.classList.add('open');b.focus();
+});
+function closeM(){if(!modal.classList.contains('open'))return;modal.classList.remove('open');if(lastFocus)lastFocus.focus();}
 modal.onclick=e=>{if(e.target===modal)closeM();};
 </script>
 </body>
